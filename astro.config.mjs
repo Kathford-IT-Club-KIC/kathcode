@@ -9,8 +9,8 @@ export default defineConfig({
     starlight({
       title: "KathCode",
       logo: {
-        dark: "./src/assets/logo-dark.png",
-        light: "./src/assets/logo-light.png",
+        dark: "./src/assets/logo-dark-no-tagline.png",
+        light: "./src/assets/logo-light-no-tagline.png",
         alt: "KathCode",
         replacesTitle: true,
       },
@@ -21,8 +21,11 @@ export default defineConfig({
         PageTitle: "./src/components/PageTitle.astro",
       },
       customCss: [
-        "@fontsource-variable/instrument-sans",
-        "@fontsource-variable/instrument-sans/wght-italic.css",
+        "@fontsource/jersey-15/400.css",
+        "@fontsource/poppins/400.css",
+        "@fontsource/poppins/600.css",
+        "@fontsource/poppins/700.css",
+        "./tokens.css",
         "./src/styles/base.css",
         "./src/styles/custom.css",
       ],
@@ -44,7 +47,7 @@ export default defineConfig({
           items: [
             { label: "Kathcode Rulebook", link: "/rules/rules/" },
             { label: "Initial Selection Criteria", link: "/rules/selection/" },
-            { label: "Evaulation Criteria", link: "/rules/evaulate/" },
+            { label: "Evaluation Criteria", link: "/rules/evaulate/" },
           ],
         },
         {

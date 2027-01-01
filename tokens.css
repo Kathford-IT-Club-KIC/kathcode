@@ -1,0 +1,152 @@
+/* ==========================================================================
+   KathCode 2.0 — Design Tokens
+   Source: Figma "Kathcode 2.0 brand guide"
+   File:    BTdAGjbjcwp5WHFMOJrkdu
+   URL:     https://www.figma.com/design/BTdAGjbjcwp5WHFMOJrkdu/Kathcode-2.0-brand-guide?node-id=0-1
+   Page:    0:1 "Brand guide" — Frame: 1:2 "Kathcode 2.0 brand guide"
+   ========================================================================== */
+
+:root {
+  color-scheme: light;
+
+  /* ------------------------------------------------------------------------
+     Color — the complete approved palette (no black, grey, or other UI colors)
+     ------------------------------------------------------------------------ */
+  --kc-color-white: #FFFFFF;
+  --kc-color-midnight: #0B1033;
+  --kc-color-cyan: #2CB3E3;
+
+  --kc-color-white-rgb: 255 255 255;
+  --kc-color-midnight-rgb: 11 16 51;
+  --kc-color-cyan-rgb: 44 179 227;
+
+  /* Semantic roles */
+  --kc-color-bg: var(--kc-color-white);
+  --kc-color-bg-dark: var(--kc-color-midnight);
+  --kc-color-bg-accent: var(--kc-color-cyan);
+  --kc-color-text: var(--kc-color-midnight);
+  --kc-color-text-inverse: var(--kc-color-white);
+  --kc-color-text-accent: var(--kc-color-cyan); /* Cyan on Midnight only */
+  --kc-color-text-on-accent: var(--kc-color-midnight);
+  --kc-color-border: var(--kc-color-midnight);
+  --kc-color-border-inverse: var(--kc-color-white);
+  --kc-color-border-accent: var(--kc-color-cyan);
+
+  /* Recommended color proportions, 50 / 30 / 20 */
+  --kc-color-ratio-white: 50%;
+  --kc-color-ratio-midnight: 30%;
+  --kc-color-ratio-cyan: 20%;
+
+  /* ------------------------------------------------------------------------
+     Typography — two Google Fonts only:
+     Jersey 15 (display) + Poppins (Regular 400, SemiBold 600, Bold 700)
+     ------------------------------------------------------------------------ */
+  --kc-font-display: "Jersey 15", system-ui, sans-serif;
+  --kc-font-body: "Poppins", system-ui, sans-serif;
+  --kc-font-weight-regular: 400;
+  --kc-font-weight-semibold: 600;
+  --kc-font-weight-bold: 700;
+  --kc-tracking-normal: 0em;
+
+  /* Brand-guide / document type scale */
+  --kc-text-display-1: 60px;
+  --kc-leading-display-1: 60px;
+  --kc-text-display-2: 40px;
+  --kc-leading-display-2: 40px;
+  --kc-text-swatch-title: 38px;
+  --kc-leading-swatch-title: 38px;
+  --kc-text-code-tag: 34px;
+  --kc-leading-code-tag: 37.4px;
+  --kc-text-display-sample: 64px;
+  --kc-leading-display-sample: 64px;
+
+  --kc-text-heading-3: 16px;
+  --kc-leading-heading-3: 20.8px;
+  --kc-text-body: 16px;
+  --kc-leading-body: 23.2px;
+  --kc-text-label: 16px;
+  --kc-leading-label: 23.2px;
+  --kc-text-hex: 16px;
+  --kc-leading-hex: 16px;
+  --kc-text-small: 14px;
+  --kc-leading-small: 19.6px;
+
+  /* Poster / social-artboard type scale — for a 1080px-wide canvas */
+  --kc-text-poster-display-min: 110px;
+  --kc-text-poster-display-max: 180px;
+  --kc-leading-poster-display: 0.95;
+  --kc-text-poster-bold-min: 44px;
+  --kc-text-poster-bold-max: 56px;
+  --kc-leading-poster-bold: 1;
+  --kc-text-poster-detail-min: 32px;
+  --kc-leading-poster-detail: 1.45;
+
+  /* ------------------------------------------------------------------------
+     Spacing — values observed in the brand-guide layout
+     ------------------------------------------------------------------------ */
+  --kc-space-0: 0px;
+  --kc-space-1: 4px;
+  --kc-space-1-5: 6px;
+  --kc-space-2: 8px;
+  --kc-space-2-5: 10px;
+  --kc-space-3: 12px;
+  --kc-space-3-5: 14px;
+  --kc-space-4: 16px;
+  --kc-space-4-5: 18px;
+  --kc-space-5: 20px;
+  --kc-space-5-5: 22px;
+  --kc-space-6: 24px;
+  --kc-space-7: 28px;
+  --kc-space-7-5: 30px;
+  --kc-space-8: 32px;
+  --kc-space-9: 36px;
+  --kc-space-18: 72px;
+
+  /* Semantic layout spacing */
+  --kc-layout-artboard-width: 1800px;
+  --kc-layout-content-width: 1656px;
+  --kc-layout-gutter: var(--kc-space-18);
+  --kc-layout-section-y: var(--kc-space-5);
+  --kc-layout-heading-gap: var(--kc-space-1-5);
+  --kc-layout-grid-gap-sm: var(--kc-space-3);      /* 12px */
+  --kc-layout-grid-gap-md: var(--kc-space-3-5);    /* 14px */
+  --kc-layout-grid-gap-lg: var(--kc-space-5);      /* 20px */
+  --kc-layout-grid-gap-xl: var(--kc-space-8);      /* 32px */
+  --kc-layout-grid-gap-2xl: var(--kc-space-9);     /* 36px */
+  --kc-layout-list-row-gap: var(--kc-space-2);     /* 8px */
+  --kc-layout-list-col-gap: var(--kc-space-7);     /* 28px */
+  --kc-layout-caption-gap: var(--kc-space-2);      /* 8px */
+  --kc-layout-figure-text-gap: var(--kc-space-1-5);/* 6px */
+  --kc-layout-checkbox-indent: var(--kc-space-7-5);/* 30px */
+
+  /* Component dimensions and padding */
+  --kc-swatch-min-height: 150px;
+  --kc-checkbox-size: 24px;
+  --kc-button-padding-x: var(--kc-space-3);        /* 12px */
+  --kc-button-padding-y: var(--kc-space-2);        /* 8px */
+  --kc-chip-padding-x: var(--kc-space-3);          /* 12px */
+  --kc-chip-padding-y: var(--kc-space-1-5);        /* 6px */
+  --kc-logo-clear-space: var(--kc-space-4-5);      /* 18px sample; rule = height of "o" */
+
+  /* ------------------------------------------------------------------------
+     Borders, radii, elevation
+     ------------------------------------------------------------------------ */
+  --kc-border-width: 2px;
+  --kc-border-width-strong: 3px;
+  --kc-border-style: solid;
+  --kc-border-style-guide: dashed;
+
+  /* All UI corners are square. The circular badge plate is the only circle. */
+  --kc-radius-none: 0px;
+  --kc-radius-default: 0px;
+  --kc-radius-sm: 0px;
+  --kc-radius-md: 0px;
+  --kc-radius-lg: 0px;
+  --kc-radius-xl: 0px;
+  --kc-radius-2xl: 0px;
+  --kc-radius-3xl: 0px;
+  --kc-radius-badge: 50%;
+
+  /* No drop shadows or text shadows anywhere in the system. */
+  --kc-shadow-none: none;
+}
