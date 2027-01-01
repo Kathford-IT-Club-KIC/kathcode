@@ -1,0 +1,56 @@
+---
+interface Props {
+	class?: string;
+	position?: "top-right" | "top-left" | "bottom-right" | "bottom-left";
+}
+
+const { class: className, position = "top-right" } = Astro.props;
+---
+
+<svg
+	class:list={["pixel-corner", `pos-${position}`, className]}
+	viewBox="0 0 64 64"
+	fill="currentColor"
+	shape-rendering="crispEdges"
+	aria-hidden="true"
+	focusable="false"
+>
+	<rect x="48" y="0" width="16" height="16"></rect>
+	<rect x="32" y="0" width="16" height="16"></rect>
+	<rect x="16" y="0" width="16" height="16"></rect>
+	<rect x="48" y="16" width="16" height="16"></rect>
+	<rect x="48" y="32" width="16" height="16"></rect>
+</svg>
+
+<style>
+	.pixel-corner {
+		position: absolute;
+		display: block;
+		width: 2.5rem;
+		height: 2.5rem;
+		pointer-events: none;
+	}
+
+	.pos-top-right {
+		top: 0;
+		right: 0;
+	}
+
+	.pos-top-left {
+		top: 0;
+		left: 0;
+		transform: scaleX(-1);
+	}
+
+	.pos-bottom-right {
+		right: 0;
+		bottom: 0;
+		transform: scaleY(-1);
+	}
+
+	.pos-bottom-left {
+		bottom: 0;
+		left: 0;
+		transform: scale(-1, -1);
+	}
+</style>

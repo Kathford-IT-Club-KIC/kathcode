@@ -17,10 +17,10 @@ const { groups } = Astro.props;
 ---
 
 <section class="sponsors" id="sponsors">
-	<p class="eyebrow" data-reveal>Sponsors</p>
-	<div class="intro" data-reveal style="--reveal-delay: 60ms">
+	<div class="head" data-reveal>
+		<p class="eyebrow">Sponsors</p>
 		<h2>Our sponsors</h2>
-		<p>
+		<p class="intro">
 			Partners who make the 36 hours possible — the room, the tracks, and the pitch. From Title
 			to Silver, plus track sponsors who own a problem space. Want your name on this list?
 			See the <a href="/sponsorship/sponsor/">sponsorship packs</a>.
@@ -28,8 +28,8 @@ const { groups } = Astro.props;
 	</div>
 	<div class="groups">
 		{
-			groups.map((group) => (
-				<div class="group">
+			groups.map((group, index) => (
+				<div class="group" data-reveal style={`--reveal-delay: ${80 + index * 60}ms`}>
 					<h3>{group.category}</h3>
 					<ul>
 						{group.companies.map((company) => (
@@ -57,34 +57,45 @@ const { groups } = Astro.props;
 	.sponsors {
 		display: flex;
 		flex-direction: column;
-		gap: 1.25rem;
+		gap: 1.5rem;
+		padding-top: 1.25rem;
+		border-top: 2px solid var(--kc-site-rule);
+	}
+
+	.head {
+		display: flex;
+		flex-direction: column;
+		align-items: flex-start;
+		gap: 0.75rem;
 	}
 
 	.eyebrow {
 		margin: 0;
-		font-size: 0.8rem;
-		letter-spacing: 0.12em;
+		padding: 4px 10px;
+		background: var(--kc-color-cyan);
+		color: var(--kc-color-midnight);
+		font-size: 14px;
+		font-weight: 700;
+		line-height: 1.4;
+		letter-spacing: 0.04em;
 		text-transform: uppercase;
-		color: var(--cyan);
 	}
 
 	h2 {
 		margin: 0;
-		color: var(--sl-color-white);
+		color: var(--kc-site-fg);
+		font-family: var(--kc-font-display);
+		font-size: clamp(2.5rem, 4.5vw, 4rem);
+		font-weight: 400;
+		line-height: 1;
 	}
 
 	.intro {
-		display: flex;
-		flex-direction: column;
-		gap: 0.7rem;
-		max-width: 58ch;
-		margin-bottom: 0.35rem;
-	}
-
-	.intro p {
 		margin: 0;
-		line-height: 1.65;
-		color: var(--sl-color-text);
+		max-width: 60ch;
+		color: var(--kc-site-fg);
+		font-size: 16px;
+		line-height: 1.45;
 	}
 
 	.groups {
@@ -94,21 +105,22 @@ const { groups } = Astro.props;
 	}
 
 	h3 {
+		display: inline-block;
 		margin: 0 0 0.75rem;
-		font-size: 0.95rem;
-		letter-spacing: 0.06em;
+		padding: 4px 10px;
+		background: var(--kc-color-cyan);
+		color: var(--kc-color-midnight);
+		font-size: 14px;
+		font-weight: 700;
+		line-height: 1.4;
+		letter-spacing: 0.04em;
 		text-transform: uppercase;
-		color: var(--navy);
-	}
-
-	:global(:root[data-theme="dark"]) h3 {
-		color: var(--cyan);
 	}
 
 	ul {
 		display: grid;
 		grid-template-columns: repeat(auto-fit, minmax(11rem, 1fr));
-		gap: 0.85rem;
+		gap: 14px;
 		list-style: none;
 		margin: 0;
 		padding: 0;
@@ -116,21 +128,16 @@ const { groups } = Astro.props;
 
 	figure {
 		margin: 0;
-		padding: 0.85rem;
-		border: 1px solid var(--sl-color-hairline);
-		border-radius: 1rem;
-		background: var(--gray-2);
+		padding: 14px;
+		border: 2px solid var(--kc-site-border);
+		border-radius: 0;
+		background: var(--kc-site-bg);
 		text-align: center;
-		transition:
-			transform 220ms ease,
-			border-color 220ms ease,
-			box-shadow 220ms ease;
+		transition: border-color 120ms linear;
 	}
 
 	figure:hover {
-		transform: translateY(-4px);
-		border-color: color-mix(in srgb, var(--cyan) 38%, var(--sl-color-hairline));
-		box-shadow: 0 10px 24px color-mix(in srgb, var(--navy-ink) 20%, transparent);
+		border-color: var(--kc-color-cyan);
 	}
 
 	img {
@@ -138,24 +145,19 @@ const { groups } = Astro.props;
 		width: 100%;
 		height: 5.5rem;
 		object-fit: contain;
-		background: var(--gray-3);
-		border-radius: 0.5rem;
+		background: var(--kc-color-white);
 	}
 
 	figcaption {
 		margin-top: 0.6rem;
-		font-size: 0.9rem;
-		color: var(--sl-color-white);
+		color: var(--kc-site-fg);
+		font-size: 14px;
+		line-height: 1.4;
 	}
 
 	@media (prefers-reduced-motion: reduce) {
 		figure {
 			transition: none;
-		}
-
-		figure:hover {
-			transform: none;
-			box-shadow: none;
 		}
 	}
 </style>
